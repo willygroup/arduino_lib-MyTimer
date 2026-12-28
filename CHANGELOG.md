@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `start(uint32_t duration)` overload to update duration and start the timer in a single call.
 - Strongly-typed `enum class TimeUnit : uint8_t` (`TimeUnit::MSECS`, `TimeUnit::SECS`) while keeping legacy `MSECS` and `SECS` aliases.
 - Cross-architecture compatibility (`architectures=*` in `library.properties`).
+- GitHub Actions CI workflow (`.github/workflows/ci.yml`) for `arduino-lint` and multi-board example compilation (AVR and ESP32).
+- Local `Makefile` for automated linting, tool installation, and example compilation.
 - New example `examples/oneShotAndProgress/oneShotAndProgress.ino` demonstrating one-shot mode and progress tracking.
 - `README.md` and `CHANGELOG.md` documentation files.
 
@@ -52,3 +54,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Compare releases on GitHub:
 - v2.0.0: https://github.com/willygroup/arduino_lib-MyTimer/compare/v1.0.0...v2.0.0
 - v1.0.0: https://github.com/willygroup/arduino_lib-MyTimer/releases/tag/v1.0.0
+
