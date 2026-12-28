@@ -1,151 +1,96 @@
 /*
- * MyTimer.cpp - Simple timer based on millis()
- * MyTimer 20230227 by willygroup
+ * MyTimer.cpp - Simple non-blocking timer library based on millis()
+ * Created by willygroup, 2013
+ * Refactored 2026
  */
 
 #include "MyTimer.h"
 
-/**
- * @brief Initialize the timer
- */
-MyTimer::MyTimer()
+MyTimer::MyTimer(uint32_t duration, TimeUnit unit)
+    : _unit(unit)
 {
-	timeUnit = MSECS;
+    _durationMs = toMillis(duration);
 }
 
-/**
- * @brief Initialize the timer with value
- */
-MyTimer::MyTimer(unsigned long time)
+uint32_t MyTimer::toMillis(uint32_t value) const
 {
-	timeUnit = MSECS;
-	alarmTime = time;
-	setted = false;
+    return (_unit == TimeUnit::SECS) ? (value * 1000UL) : value;
 }
 
-/**
- * @brief Initialize the timer with value and time unit
- */
-MyTimer::MyTimer(unsigned long time, int _timeUnit)
+void MyTimer::setTimeUnit(TimeUnit unit)
 {
-	alarmTime = time;
-	timeUnit = _timeUnit;
-	setted = false;
+    _unit = unit;
 }
 
-/**
- * @brief Initialize the class setting the alarm time in ms milliseconds
- * without set the alarm
- */
-void MyTimer::begin()
+void MyTimer::setDuration(uint32_t duration)
 {
-	setted = false;
+    _durationMs = toMillis(duration);
 }
 
-/**
- * @brief Set time unit
- * @param SEC or MSEC
- */
-void MyTimer::setMeasureUnit(int _timeUnit)
+void MyTimer::start()
 {
-	timeUnit = _timeUnit;
+    _startTime = millis();
+    _running = true;
 }
 
-/**
- * Reset the timer
- */
-void MyTimer::cancel()
+void MyTimer::start(uint32_t duration)
 {
-	if (timeUnit == SECS)
-	{
-		initTime = millis() / 1000;
-	}
-	else
-	{
-		initTime = millis();
-	}
-	setted = false;
+    setDuration(duration);
+    start();
 }
 
-/**
- * Set the alarm time in ms milliseconds without set the alarm
- */
-void MyTimer::setAlarmTime(unsigned long time)
+void MyTimer::stop()
 {
-	alarmTime = time;
+    _running = false;
 }
 
-/**
- * Set the alarm in ms milliseconds
- */
-void MyTimer::setAlarm(unsigned long time)
+bool MyTimer::isExpired(bool autoRestart)
 {
-	if (timeUnit == SECS)
-	{
-		initTime = millis() / 1000;
-	}
-	else
-	{
-		initTime = millis();
-	}
-	alarmTime = time;
-	setted = true;
-}
-/**
- * Set the alarm using the previous value
- */
-void MyTimer::setAlarm()
-{
-	resetAlarm();
+    if (!_running)
+    {
+        return false;
+    }
+
+    uint32_t now = millis();
+    if ((now - _startTime) >= _durationMs)
+    {
+        if (autoRestart)
+        {
+            // Advance _startTime by exact duration to avoid cumulative drift
+            _startTime += _durationMs;
+        }
+        else
+        {
+            _running = false;
+        }
+        return true;
+    }
+
+    return false;
 }
 
-/**
- * Set Again the alarm
- */
-void MyTimer::resetAlarm()
+bool MyTimer::isRunning() const
 {
-	if (timeUnit == SECS)
-	{
-		initTime = millis() / 1000;
-	}
-	else
-	{
-		initTime = millis();
-	}
-	setted = true;
+    return _running;
 }
 
-/**
- * Check if the alarm is expired
- */
-boolean MyTimer::checkAlarm(boolean setagain)
+uint32_t MyTimer::elapsed() const
 {
-	if (setted)
-	{
-		if (((timeUnit == MSECS) && (millis() >= initTime + alarmTime)) ||
-			((timeUnit == SECS) && ((millis() / 1000) >= initTime + alarmTime)))
-		{
-			if (setagain) // Set the alarm again
-			{
-				resetAlarm();
-			}
-			else
-			{
-				setted = false;
-			}
-			return true;
-		}
-	}
-	return false;
+    if (!_running)
+    {
+        return 0;
+    }
+    return millis() - _startTime;
 }
-/**
- * Check if the alarm is setted
- */
-boolean MyTimer::isSetted()
+
+uint32_t MyTimer::remaining() const
 {
-	if (setted)
-	{
-		return true;
-	}
-	return false;
+    if (!_running)
+    {
+        return 0;
+    }
+
+    uint32_t el = elapsed();
+    return (el >= _durationMs) ? 0 : (_durationMs - el);
 }
+

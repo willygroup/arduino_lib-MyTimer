@@ -1,31 +1,30 @@
 /*
-	MyTimer Test
-
-	Simple example that shows a non-blocking timer working
-
-	Created 20131012
-	By willygroup
-	Modified 20230227
-	By willygroup
-
-*/
+ * MyTimer Test
+ *
+ * Simple example showing a periodic non-blocking timer in action.
+ *
+ * Created 2013-10-12 by willygroup
+ * Updated 2026
+ */
 
 #include <MyTimer.h>
 
+// Create a 1000 ms (1 second) timer
 MyTimer t1(1000);
 
 void setup()
 {
-	Serial.begin(9600);
-	t1.setAlarm();
+    Serial.begin(9600);
+    t1.start();
 }
 
 void loop()
 {
-	if (t1.checkAlarm(true))
-	{
-		Serial.print(millis());
-		Serial.print(" :: ");
-		Serial.println("Expired");
-	}
+    // Pass true to automatically restart the timer without drift
+    if (t1.isExpired(true))
+    {
+        Serial.print(millis());
+        Serial.println(" ms :: Timer expired");
+    }
 }
+

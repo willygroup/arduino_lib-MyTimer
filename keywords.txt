@@ -6,24 +6,33 @@
 # Datatypes (KEYWORD1)
 #######################################
 
-MyTimer KEYWORD1
+MyTimer	KEYWORD1
+TimeUnit	KEYWORD1
 
 #######################################
 # Methods and Functions (KEYWORD2)
 #######################################
 
-begin           KEYWORD2
-setAlarm        KEYWORD2
-setAlarm        KEYWORD2
-setAlarmTime    KEYWORD2
-checkAlarm      KEYWORD2
-cancel          KEYWORD2
-isSetted        KEYWORD2
-setMeasureUnit  KEYWORD2
+start	KEYWORD2
+stop	KEYWORD2
+setDuration	KEYWORD2
+setTimeUnit	KEYWORD2
+isExpired	KEYWORD2
+isRunning	KEYWORD2
+elapsed	KEYWORD2
+remaining	KEYWORD2
+begin	KEYWORD2
+setAlarm	KEYWORD2
+setAlarmTime	KEYWORD2
+checkAlarm	KEYWORD2
+cancel	KEYWORD2
+isSetted	KEYWORD2
+setMeasureUnit	KEYWORD2
 
 #######################################
 # Constants (LITERAL1)
 #######################################
 
-MSECS   LITERAL1
-SECS    LITERAL1
+MSECS	LITERAL1
+SECS	LITERAL1
+
